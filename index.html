@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project | Advanced Text-to-Speech Converter</title>
+    <meta name="description"
+        content="Convert text into natural sounding speech with Soniq. Premium, responsive, and easy to use.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-microchip"></i>
+                <h1>Soniq</h1>
+            </div>
+            <p class="subtitle">Transform your text into natural-sounding speech instantly.</p>
+        </header>
+
+        <main class="glass-card">
+            <div class="input-section">
+                <div class="input-header">
+                    <label for="text-input">Enter your text</label>
+                    <span id="char-counter">0 / 10000</span>
+                </div>
+                <textarea id="text-input" placeholder="Type or paste your text here..." maxlength="10000"></textarea>
+                <div class="input-footer">
+                    <button id="clear-btn" class="secondary-btn"><i class="fa-solid fa-eraser"></i> Clear</button>
+                    <button id="paste-btn" class="secondary-btn"><i class="fa-solid fa-paste"></i> Paste</button>
+                </div>
+            </div>
+
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label for="language-select"><i class="fa-solid fa-globe"></i> Language</label>
+                    <select id="language-select">
+                        <option value="en-us">English (US)</option>
+                        <option value="en-gb">English (UK)</option>
+                        <option value="en-au">English (Australia)</option>
+                        <option value="es-es">Spanish (Spain)</option>
+                        <option value="fr-fr">French (France)</option>
+                        <option value="de-de">German (Germany)</option>
+                        <option value="it-it">Italian (Italy)</option>
+                        <option value="hi-in">Hindi (India)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="voice-select"><i class="fa-solid fa-user"></i> Voice Type</label>
+                    <select id="voice-select">
+                        <option value="Linda">Female (Linda)</option>
+                        <option value="Amy">Female (Amy)</option>
+                        <option value="John">Male (John)</option>
+                    </select>
+                </div>
+
+                <div class="control-group slider-group">
+                    <label for="rate-slider"><i class="fa-solid fa-gauge-high"></i> Speed: <span
+                            id="rate-val">0</span></label>
+                    <input type="range" id="rate-slider" min="-10" max="10" step="1" value="0">
+                </div>
+
+                <div class="control-group slider-group">
+                    <label for="pitch-slider"><i class="fa-solid fa-wave-square"></i> Pitch: <span
+                            id="pitch-val">0</span></label>
+                    <input type="range" id="pitch-slider" min="-10" max="10" step="1" value="0">
+                </div>
+            </div>
+
+            <div class="action-section">
+                <button id="convert-btn" class="primary-btn">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Generate Speech</span>
+                </button>
+                <div id="loader" class="hidden">
+                    <div class="spinner"></div>
+                    <p>Synthesizing audio...</p>
+                </div>
+            </div>
+
+            <div id="result-section" class="hidden">
+                <div class="audio-card">
+                    <div class="audio-info">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Audio Ready!</span>
+                    </div>
+                    <audio id="audio-player" controls></audio>
+                    <div class="audio-actions">
+                        <a id="download-btn" class="download-btn" download="soniq-audio.mp3">
+                            <i class="fa-solid fa-download"></i> Download MP3
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <p>&copy; 2026 Soniq AI. Powered by VoiceRSS.</p>
+                <div class="theme-toggle" id="theme-toggle">
+                    <i class="fa-solid fa-moon"></i>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
